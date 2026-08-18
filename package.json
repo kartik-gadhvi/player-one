@@ -1,0 +1,29 @@
+{
+  "name": "player-one",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kartik Suru — retro arcade portfolio. Insert coin to continue.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "deploy": "next build && wrangler pages deploy out --project-name player-one"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.1.0",
+    "gsap": "^3.13.0",
+    "lenis": "^1.3.4",
+    "next": "^15.5.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.180.0",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@types/three": "^0.180.0",
+    "typescript": "^5.7.0"
+  }
+}
