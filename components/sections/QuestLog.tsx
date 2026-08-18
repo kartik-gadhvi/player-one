@@ -52,6 +52,35 @@ export default function QuestLog() {
     return () => mm.revert();
   }, []);
 
+  // cartridge tilt toward the cursor (desktop only)
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+    const cards = trackRef.current?.querySelectorAll<HTMLElement>(".quest-card");
+    if (!cards) return;
+    const cleanups: (() => void)[] = [];
+    cards.forEach((card) => {
+      const rx = gsap.quickTo(card, "rotationX", { duration: 0.35, ease: "power2.out" });
+      const ry = gsap.quickTo(card, "rotationY", { duration: 0.35, ease: "power2.out" });
+      gsap.set(card, { transformPerspective: 800 });
+      const move = (e: MouseEvent) => {
+        const r = card.getBoundingClientRect();
+        ry(((e.clientX - r.left) / r.width - 0.5) * 10);
+        rx(-((e.clientY - r.top) / r.height - 0.5) * 8);
+      };
+      const leave = () => {
+        rx(0);
+        ry(0);
+      };
+      card.addEventListener("mousemove", move);
+      card.addEventListener("mouseleave", leave);
+      cleanups.push(() => {
+        card.removeEventListener("mousemove", move);
+        card.removeEventListener("mouseleave", leave);
+      });
+    });
+    return () => cleanups.forEach((fn) => fn());
+  }, []);
+
   return (
     <section ref={outerRef} className="quests-outer" id="quests">
       <div className="quests-head">

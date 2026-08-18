@@ -4,6 +4,7 @@ import { useRef } from "react";
 import dynamic from "next/dynamic";
 import { PLAYER } from "@/lib/data";
 import { useWorld } from "@/lib/useWorld";
+import QuestionBlock from "./QuestionBlock";
 
 const CartridgeScene = dynamic(() => import("./CartridgeScene"), { ssr: false });
 
@@ -25,7 +26,8 @@ export default function TitleScreen() {
         {PLAYER.headline[0]} <b>×</b> {PLAYER.headline[1]}
       </p>
       <div className="press-start" aria-hidden>▼ SCROLL TO START ▼</div>
-      <div className="title-copyright">© 2026 {PLAYER.name} — {PLAYER.location} — ALL PIXELS RESERVED</div>
+      <QuestionBlock />
+      <div className="title-copyright">© 2026 {PLAYER.name} — {PLAYER.location} — ALL PIXELS RESERVED · PSST: ↑↑↓↓←→←→BA</div>
     </section>
   );
 }

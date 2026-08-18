@@ -6,10 +6,15 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGame } from "@/lib/store";
 import { sfx } from "@/lib/sound";
+import { lenisRef } from "@/lib/lenisRef";
 import BootScreen from "./BootScreen";
 import Hud from "./Hud";
 import CrtOverlay from "./CrtOverlay";
 import PixelRunner from "./PixelRunner";
+import PixelCursor from "./PixelCursor";
+import Interactions from "./Interactions";
+import Toast from "./Toast";
+import WorldMenu from "./WorldMenu";
 import TitleScreen from "./TitleScreen";
 import CharacterSelect from "./sections/CharacterSelect";
 import SkillInventory from "./sections/SkillInventory";
@@ -26,6 +31,7 @@ export default function GameShell() {
   // Lenis <-> ScrollTrigger sync
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1.05 });
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
@@ -33,6 +39,7 @@ export default function GameShell() {
     return () => {
       gsap.ticker.remove(raf);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
@@ -73,6 +80,10 @@ export default function GameShell() {
         <ContinueScreen />
       </main>
       <PixelRunner />
+      <PixelCursor />
+      <Interactions />
+      <Toast />
+      <WorldMenu />
       <CrtOverlay />
     </>
   );

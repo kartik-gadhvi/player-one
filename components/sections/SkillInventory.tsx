@@ -25,7 +25,21 @@ export default function SkillInventory() {
             className="inv-slot reveal"
             data-r={item.rarity}
             tabIndex={0}
+            role="button"
             onMouseEnter={() => useGame.getState().soundOn && sfx.hover()}
+            onClick={() => {
+              const s = useGame.getState();
+              s.showToast(`EQUIPPED: ${item.name.toUpperCase()} — ${item.effect}`);
+              if (s.soundOn) sfx.powerup();
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                const s = useGame.getState();
+                s.showToast(`EQUIPPED: ${item.name.toUpperCase()} — ${item.effect}`);
+                if (s.soundOn) sfx.powerup();
+              }
+            }}
           >
             <div className="inv-tip">{item.effect}</div>
             <span className="inv-glyph px" aria-hidden>{item.glyph}</span>

@@ -1,8 +1,9 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "kartik-suru",
+  // Cloudflare Workers static-assets deploy: `npm run deploy`
+  "name": "player-one",
   "compatibility_date": "2026-08-18",
   "assets": {
-    "directory": "./out"
+    "directory": "./out",
+    "not_found_handling": "404-page"
   }
 }

@@ -62,6 +62,15 @@ export default function Hud() {
         >
           CRT {crtOn ? "ON" : "OFF"}
         </button>
+        <button
+          className="hud-btn"
+          onClick={() => {
+            useGame.getState().setMenuOpen(true);
+            if (soundOn) sfx.select();
+          }}
+        >
+          MENU
+        </button>
       </div>
       <div className="hud-xp" aria-hidden>
         <div ref={xpRef} />
