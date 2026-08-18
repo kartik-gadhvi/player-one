@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "deploy": "next build && wrangler pages deploy out --project-name player-one"
+    "deploy": "next build && wrangler deploy"
   },
   "dependencies": {
     "@react-three/fiber": "^9.1.0",
@@ -24,6 +24,7 @@
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@types/three": "^0.180.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "wrangler": "^4.123.0"
   }
 }
