@@ -22,7 +22,7 @@ export default function TitleScreen() {
         <span className="chroma" data-text="SURU">SURU</span>
       </h1>
       <p className="title-role">
-        {PLAYER.class} <b>×</b> DESIGN ENGINEER
+        {PLAYER.headline[0]} <b>×</b> {PLAYER.headline[1]}
       </p>
       <div className="press-start" aria-hidden>▼ SCROLL TO START ▼</div>
       <div className="title-copyright">© 2026 {PLAYER.name} — {PLAYER.location} — ALL PIXELS RESERVED</div>

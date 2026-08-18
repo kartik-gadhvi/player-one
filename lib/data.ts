@@ -5,12 +5,15 @@
 export const PLAYER = {
   name: "KARTIK SURU",
   tag: "PLAYER ONE",
-  class: "FRONTEND ENGINEER",
+  class: "FRONTEND DEVELOPER",
+  headline: ["DIGITAL ENGINEER", "VIBE CODER"],
   guild: "P19 GmbH",
   location: "MAGDEBURG, DE",
+  langs: "SPEAKS: GU · HI · EN · DE (LV.A2)",
   bio: [
     "I build interactive UIs, 3D web experiences and design-engineering work — the part where pixels meet logic.",
-    "Currently shipping production interfaces by day and levelling up a master's degree at Otto von Guericke University Magdeburg by night.",
+    "By day I ship production interfaces at P19 GmbH. By night I'm finishing an M.Sc. in Digital Engineering at Otto von Guericke University Magdeburg, where I also work as a research assistant.",
+    "Before all that I was a biomedical engineer — I hold a registered design patent for a transparent smartphone with an opaque mode. Long story. Ask me about it.",
     "Personal rule: if it isn't smooth, it isn't shipped.",
   ],
   motto: "if (!shipped) keepBuilding();",
@@ -24,7 +27,7 @@ export const PLAYER = {
   links: {
     github: "https://github.com/Kartik-Gadhvi",
     linkedin: "https://www.linkedin.com/in/kartik-suru-004b47218/",
-    email: "mailto:kartiksuru@gmail.com",
+    email: "mailto:kartik.j.suru@gmail.com",
   },
 };
 
@@ -46,6 +49,7 @@ export const INVENTORY: Item[] = [
   { name: "Python",       glyph: "py", rarity: "rare",      effect: "+20 ML AFFINITY" },
   { name: "Node.js",      glyph: "⬢",  rarity: "rare",      effect: "+18 BACKEND REACH" },
   { name: "Framer Motion",glyph: "◎",  rarity: "rare",      effect: "+16 MICRO-DELIGHT" },
+  { name: "MCP / LLMs",   glyph: "☰",  rarity: "epic",      effect: "+25 AI WHISPERING" },
   { name: "Git",          glyph: "⑂",  rarity: "common",    effect: "TIME TRAVEL LV.3" },
   { name: "WebGL Shaders",glyph: "░",  rarity: "legendary", effect: "??? (STILL GRINDING)" },
 ];
@@ -150,24 +154,31 @@ export type Checkpoint = {
 export const CHECKPOINTS: Checkpoint[] = [
   {
     level: "LV.1",
-    title: "GAME START — B.TECH",
-    place: "India",
-    period: "2018 – 2022",
-    desc: "Tutorial complete. Learned the fundamentals, discovered that making things move on screen is the best feeling in software.",
+    title: "TUTORIAL — BIOMEDICAL ENG.",
+    place: "Gujarat, India",
+    period: "2016 – 2022",
+    desc: "Diploma, then B.E. in biomedical engineering. Built and tested real medical devices at Brainiac Healthcare, learned PCB design, and picked up a registered design patent: a transparent smartphone with an opaque mode.",
   },
   {
     level: "LV.2",
-    title: "NEW REGION — M.SC.",
-    place: "OVGU Magdeburg, Germany",
-    period: "2023 – NOW",
-    desc: "Changed continents, kept building. Human-centered AI, reinforcement learning, and far too many university websites.",
+    title: "CLASS CHANGE — FULL-STACK DEV",
+    place: "WZero · Rajkot, India",
+    period: "2022 – 2023",
+    desc: "Respec'd from hardware to software. First dev job, first production code, and the discovery that making pixels move is the best feeling in engineering.",
   },
   {
     level: "LV.3",
+    title: "NEW REGION — M.SC. DIGITAL ENG.",
+    place: "OVGU Magdeburg, Germany",
+    period: "2024 – 2026",
+    desc: "Changed continents, kept building. Digital engineering, human-centered AI, reinforcement learning research — plus a side quest as research study assistant since 2025.",
+  },
+  {
+    level: "LV.4",
     title: "GUILD JOINED — P19 GmbH",
-    place: "Germany",
-    period: "2024 – NOW",
-    desc: "Frontend engineer on real products for real clients. Shipping production UIs, AI-powered tools and demos that close deals.",
+    place: "Magdeburg, Germany",
+    period: "2025 – NOW",
+    desc: "Frontend developer on real products for real clients. Production UIs, AI-powered tools, MCP integrations and demos that close deals.",
   },
   {
     level: "LV.?",

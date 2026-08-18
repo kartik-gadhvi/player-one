@@ -52,6 +52,8 @@ export default function CharacterSelect() {
             {PLAYER.class} @ {PLAYER.guild}
             <br />
             {PLAYER.location}
+            <br />
+            {PLAYER.langs}
           </div>
           <div style={{ marginTop: 20 }}>
             {PLAYER.stats.map((s) => (
